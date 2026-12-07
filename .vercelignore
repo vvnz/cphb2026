@@ -1,0 +1,3 @@
+# keep test files and docs off the live site (they are only for working on the bring list)
+test
+BRING-LIST.md

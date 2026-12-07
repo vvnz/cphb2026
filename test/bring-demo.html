@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- TEST PAGE ONLY. Not part of the invite; do not link to it or deploy it
+     (.vercelignore keeps the whole test/ folder off the live site). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bring list: test page (not the invite)</title>
+</head>
+<body>
+  <p><strong>test page for bring-list.js. not part of the invite.</strong></p>
+  <div style="height: 40px"></div>
+  <h2 id="bring-heading">what people are bringing</h2>
+  <div id="bring" aria-labelledby="bring-heading"></div>
+  <script src="/bring-list.js"></script>
+  <script>
+    var q = new URLSearchParams(location.search);
+    window.bring = BringList.mount(document.getElementById('bring'), {
+      pollMs: Number(q.get('poll')) || undefined,
+      undoMs: Number(q.get('undo')) || undefined
+    });
+  </script>
+</body>
+</html>
