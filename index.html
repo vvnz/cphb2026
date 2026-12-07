@@ -144,9 +144,9 @@ h1{
 h1{--u:calc(.068cqw * var(--tscale,1) * var(--tfit,1));--swb:1}
 /* the lettering and the stars are drawn with the ribbon's pen: the ribbon outline's own line width on screen
    (--rsw, measured from the ribbon's size) and the very same wax/wobble/boil filter the ribbon gets */
-.scr .art-svg .ink,.d-star .art-svg .ink{stroke-width:calc(var(--rsw,4.5px) * var(--swb,1) * var(--tsw,1))}
-.scr .art-svg,.d-star .art-svg{filter:url(#wax-text)}
-.no-textfx .scr .art-svg,.no-textfx .d-star .art-svg{filter:none}
+.scr .art-svg .ink{stroke-width:calc(var(--rsw,4.5px) * var(--swb,1) * var(--tsw,1))}
+.scr .art-svg{filter:url(#wax-text)}
+.no-textfx .scr .art-svg{filter:none}
 h1 .scr{display:block;margin:0 auto}
 h1 .scr + .scr{margin-top:calc(var(--u) * var(--tlh,14))}
 h2{--u:calc(clamp(.23px,.045cqw,.26px) * var(--tscale,1));--swb:1}
@@ -275,68 +275,60 @@ h2.bhead{margin:0;font-family:var(--font-body);font-weight:700;font-style:italic
 .divider{display:flex;align-items:center;justify-content:center;gap:calc(var(--r) * .7);width:min(78%,calc(var(--r) * 24));margin:calc(var(--r) * 1.1) auto calc(var(--r) * 1)}
 .divider .d-rule{flex:1 1 0;min-width:0}
 .divider .illo{position:static;flex:0 0 auto}
-.divider .d-star{position:static;flex:0 0 auto;width:calc(var(--r) * 1.5);transform:rotate(-8deg)}
+.divider .ustar{width:calc(var(--r) * 1.55);transform:rotate(16deg);stroke-width:calc(2.4px * var(--iline,1.6))}
 /* ---------- the shared "bring" list (markup comes from bring-list.js) ----------
-   Plain crisp type, no wax filter: this is text people type and read back. Dashed ink boxes like the panel's. */
+   A sign-up sheet: one line per entry, item ..... name, like a menu. Nothing on a line but its words; the whole
+   line is the button that opens it for changing. Typing happens on dotted write-on lines. No wax filter in here:
+   this is text people type and read back. */
 .blk-bring .fact{margin-top:calc(var(--r) * .35);max-width:30em;margin-left:auto;margin-right:auto}
-.bring{--line:color-mix(in srgb,var(--ink) 38%,transparent);margin:calc(var(--r) * .9) auto 0;max-width:min(100%,calc(var(--r) * 29));text-align:left;font-size:var(--r);line-height:1.3;color:var(--ink)}
+.bring-top{width:min(100%,calc(var(--r) * 22));margin:calc(var(--r) * .9) auto 0}
+.bring{--soft:color-mix(in srgb,var(--ink) 42%,transparent);margin:calc(var(--r) * .25) auto 0;max-width:min(100%,calc(var(--r) * 22));text-align:left;font-size:var(--r);line-height:1.3;color:var(--ink)}
 .bring [hidden]{display:none !important}
-.bring-rows{list-style:none;margin:0;padding:0;border-top:1.5px dashed var(--ink);border-top-color:var(--line)}
-.bring-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:3px 0 3px 2px;border-bottom:1.5px dashed var(--ink);border-bottom-color:var(--line)}
-.bring-item{grid-column:1;overflow-wrap:anywhere}
-.bring-name{grid-column:1;font-style:italic;font-size:.86em;overflow-wrap:anywhere;opacity:.85}
-.bring-name::before{content:'— '}
-.bring-name--needed::before{content:''}
-.bring-actions{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:0;white-space:nowrap}
+.bring-rows{list-style:none;margin:0;padding:0}
+.bring-row{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;min-height:44px;padding:calc((44px - 1.3em) / 2) 4px;border-radius:8px}
+.bring-item{flex:0 1 auto;max-width:100%;overflow-wrap:anywhere}
+.bring-name{flex:1 0 auto;max-width:100%;display:flex;align-items:baseline;font-style:italic;text-align:right;overflow-wrap:anywhere}
+.bring-name::before{content:'';flex:1 1 1.6em;min-width:1.6em;margin:0 .45em;border-bottom:2px dotted var(--soft);transform:translateY(-.2em)}   /* the dotted leader */
+.bring-name--needed{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .bring-row.is-pending{opacity:.5}
 .bring button{font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.bring-edit,.bring-delete,.bring-cancel{min-width:44px;min-height:44px;padding:0 9px;background:none;border:0;font-size:.8em;font-style:italic;opacity:.7;
-  text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
-.bring-delete{font-style:normal;font-size:1.15em;text-decoration:none;line-height:1}
-.bring-edit:hover,.bring-delete:hover,.bring-cancel:hover{opacity:1}
-/* "still needed": the claim button is the one loud thing in the row */
-.bring-edit--claim,.bring-undo,.bring-save,.bring-add-button{min-height:44px;padding:0 16px;font-size:.9em;font-style:italic;opacity:1;text-decoration:none;
-  background:none;border:1.5px dashed var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-.bring-edit--claim:hover,.bring-undo:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.bring .bring-save,.bring .bring-add-button{border-style:solid;background:var(--ink);color:var(--paper);font-style:normal;font-weight:700;letter-spacing:.02em}
 .bring button:disabled{opacity:.4;cursor:default}
 .bring button:focus{outline:none}
-.bring button:focus-visible,.bring-input:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
-/* typing: never smaller than 16px (smaller makes iPhones zoom in), always crisp */
-.bring-input{display:block;width:100%;min-width:0;min-height:44px;padding:8px 12px;font-family:var(--font-body);font-size:max(16px,var(--r));font-weight:400;color:var(--ink);
-  background:color-mix(in srgb,#fff 55%,transparent);border:1.5px dashed var(--ink);border-radius:14px;-webkit-appearance:none;appearance:none}
-.bring-input::placeholder{color:var(--ink);opacity:.55;font-style:italic}
-.bring-input:focus{outline:none;border-style:solid}
+.bring button:focus-visible{outline:2.5px solid var(--ink);outline-offset:1px;border-radius:8px}
+/* the row's own button lies over the whole line, with no words showing */
+.bring-row > .bring-actions .bring-edit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:8px;background:none;font-size:0;color:transparent}
+.bring-row > .bring-actions .bring-edit:not(:disabled):hover,.bring-row > .bring-actions .bring-edit:not(:disabled):active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.bring-row > .bring-actions .bring-delete{display:none}      /* removing lives inside the opened line */
+/* write-on lines: never smaller than 16px (smaller makes iPhones zoom in) */
 .bring-field{display:block;min-width:0}
-.bring-label{display:block;font-size:.78em;font-style:italic;opacity:.8;margin:0 0 2px 4px}
-.bring-add .bring-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* the placeholders say it */
-.bring-add{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:calc(var(--r) * .8)}
-.bring-add-button{justify-self:center;min-width:5.5em}
-.bring-edit-form{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:8px 0 10px}
-.bring-edit-form .bring-field{grid-column:1 / -1}
-.bring-edit-form .bring-field--item{grid-row:1}
-.bring-edit-form .bring-field--name{grid-row:2}
-.bring-edit-form .bring-actions{grid-column:1 / -1;grid-row:3;justify-content:flex-end;gap:6px}
-.bring-row.is-removed{grid-template-columns:minmax(0,1fr) auto;padding:3px 0 3px 2px}
-.bring-removed-note{font-style:italic;font-size:.86em;opacity:.75;overflow-wrap:anywhere}
-.bring-empty,.bring-offline,.bring-error{margin:calc(var(--r) * .6) 0 0;text-align:center;font-style:italic;font-size:.9em}
-.bring-empty{opacity:.75}
-.bring-offline{padding:10px 12px;border:1.5px dashed var(--ink);border-radius:14px}
-.bring-error{font-weight:700}
-.bring.is-loading .bring-rows:empty{border:0}
-.bring.is-loading .bring-rows:empty::before{content:'fetching the list…';display:block;text-align:center;font-style:italic;font-size:.9em;opacity:.7}
-.bring-rows:empty{border:0}
-@container (min-width:520px){
-  /* wide letter: item and name share a line, the add form is one row */
-  .bring-row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) calc(var(--r) * 9)}
-  .bring-name{grid-column:2;font-size:.92em}
-  .bring-name::before{content:''}
-  .bring-actions{grid-column:3;grid-row:1;justify-content:flex-end}
-  .bring-add{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:center}
-  .bring-edit-form{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto}
-  .bring-edit-form .bring-field,.bring-edit-form .bring-actions{grid-column:auto;grid-row:1}
-  .bring-row.is-removed{grid-template-columns:minmax(0,1fr) auto}
-}
+.bring-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* read out, not shown: the placeholders say it */
+.bring-input{display:block;width:100%;min-width:0;height:44px;margin:0;padding:10px 2px 4px;font-family:var(--font-body);font-size:max(16px,var(--r));font-weight:inherit;color:var(--ink);
+  background:none;border:0;border-bottom:1.5px dotted var(--soft);border-radius:0;-webkit-appearance:none;appearance:none}
+.bring-input--name{font-style:italic}
+.bring-input::placeholder{color:var(--ink);opacity:.5;font-style:italic}
+.bring-input:focus{outline:none;border-bottom:1.5px solid var(--ink)}
+.bring-add,.bring-edit-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 14px}
+.bring-add{padding:0 4px}
+.bring-edit-form{flex:1 1 100%}
+.bring-row.is-editing{padding-top:0;padding-bottom:0}
+.bring-field--item{flex:1.4 1 7em}
+.bring-field--name{flex:1 1 5.4em}
+/* small italic words to press: add / save · cancel · remove / undo */
+.bring-add-button,.bring-save,.bring-cancel,.bring-remove,.bring-undo{min-width:44px;min-height:44px;padding:0 4px;background:none;border:0;font-style:italic;font-size:.92em;
+  text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.bring .bring-add-button,.bring .bring-save{font-weight:700}
+.bring-edit-form .bring-actions{flex:1 1 100%;display:flex;justify-content:flex-end;align-items:center}
+.bring-cancel::before,.bring-remove::before{content:'\b7';display:inline-block;margin:0 .7em 0 .1em;font-style:normal}
+.bring-row.is-removed{justify-content:center;align-items:center;gap:0 .3em;padding-top:0;padding-bottom:0;font-style:italic;font-size:.92em}
+.bring-removed-note{color:color-mix(in srgb,var(--ink) 62%,transparent);overflow-wrap:anywhere}
+.bring-row.is-removed .bring-undo{font-size:1em}
+.bring-empty,.bring-offline,.bring-error{margin:0;padding:calc((44px - 1.3em) / 2) 0;text-align:center;font-style:italic;font-size:.92em}
+.bring-empty,.bring-offline{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.bring.is-loading .bring-rows:empty::before{content:'fetching the list\2026';display:block;padding:calc((44px - 1.3em) / 2) 0;text-align:center;font-style:italic;font-size:.92em;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+/* one quiet hint under the sheet, once there is a line to change */
+.bring::after{content:'tap a line to change it';display:none;margin-top:calc(var(--r) * .5);text-align:center;font-style:italic;font-size:.78em;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+@media (hover:hover){.bring::after{content:'click a line to change it'}}
+.bring:has(.bring-row:not(.is-removed))::after{display:block}
 .blk-rsvp .fact{margin-top:calc(var(--r) * .35)}
 /* the supplied illustrations, scattered like stickers: one line weight in the drawings' own units (so each looks the same at
    every frame size, only bigger or smaller; the "illustration line" slider multiplies it), same wax filter, never in the way of a click */
@@ -365,7 +357,9 @@ h2.bhead{margin:0;font-family:var(--font-body);font-weight:700;font-style:italic
   .illo-ginger{width:calc(var(--r) * 4);right:calc(var(--r) * 1.6);bottom:calc(var(--r) * -.9)}
   .formbox{height:640px;margin-top:26px}
 }
-.d-star{position:absolute;width:min(44px,8.5cqw);--swm:.75}
+/* the supplied stars: same pen as the other illustrations, a little finer because they are drawn larger on their sheet */
+.ustar{width:min(44px,8.5cqw);stroke-width:calc(1.85px * var(--iline,1.6))}
+.ustar-t2{width:min(38px,7.4cqw)}
 .d-spark{position:absolute;width:30px;--swm:.7}
 
 /* ---------- floating buttons ---------- */
@@ -514,11 +508,11 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
   #lip{display:none}
 }
 /* copies of the text filter, dealt out by script so the boil can take a few elements at a time */
-.invited:where([data-tfx="1"]),.year:where([data-tfx="1"]),.fact:where([data-tfx="1"]),.linkline:where([data-tfx="1"]),h2.bhead:where([data-tfx="1"]),.signoff .wtxt:where([data-tfx="1"]),.scr .art-svg:where([data-tfx="1"]),.d-star .art-svg:where([data-tfx="1"]),.seal .si:where([data-tfx="1"]){filter:url(#wax-text-1)}
-.invited:where([data-tfx="2"]),.year:where([data-tfx="2"]),.fact:where([data-tfx="2"]),.linkline:where([data-tfx="2"]),h2.bhead:where([data-tfx="2"]),.signoff .wtxt:where([data-tfx="2"]),.scr .art-svg:where([data-tfx="2"]),.d-star .art-svg:where([data-tfx="2"]),.seal .si:where([data-tfx="2"]){filter:url(#wax-text-2)}
-.invited:where([data-tfx="3"]),.year:where([data-tfx="3"]),.fact:where([data-tfx="3"]),.linkline:where([data-tfx="3"]),h2.bhead:where([data-tfx="3"]),.signoff .wtxt:where([data-tfx="3"]),.scr .art-svg:where([data-tfx="3"]),.d-star .art-svg:where([data-tfx="3"]),.seal .si:where([data-tfx="3"]){filter:url(#wax-text-3)}
-.invited:where([data-tfx="4"]),.year:where([data-tfx="4"]),.fact:where([data-tfx="4"]),.linkline:where([data-tfx="4"]),h2.bhead:where([data-tfx="4"]),.signoff .wtxt:where([data-tfx="4"]),.scr .art-svg:where([data-tfx="4"]),.d-star .art-svg:where([data-tfx="4"]),.seal .si:where([data-tfx="4"]){filter:url(#wax-text-4)}
-.invited:where([data-tfx="5"]),.year:where([data-tfx="5"]),.fact:where([data-tfx="5"]),.linkline:where([data-tfx="5"]),h2.bhead:where([data-tfx="5"]),.signoff .wtxt:where([data-tfx="5"]),.scr .art-svg:where([data-tfx="5"]),.d-star .art-svg:where([data-tfx="5"]),.seal .si:where([data-tfx="5"]){filter:url(#wax-text-5)}
+.invited:where([data-tfx="1"]),.year:where([data-tfx="1"]),.fact:where([data-tfx="1"]),.linkline:where([data-tfx="1"]),h2.bhead:where([data-tfx="1"]),.signoff .wtxt:where([data-tfx="1"]),.scr .art-svg:where([data-tfx="1"]),.seal .si:where([data-tfx="1"]){filter:url(#wax-text-1)}
+.invited:where([data-tfx="2"]),.year:where([data-tfx="2"]),.fact:where([data-tfx="2"]),.linkline:where([data-tfx="2"]),h2.bhead:where([data-tfx="2"]),.signoff .wtxt:where([data-tfx="2"]),.scr .art-svg:where([data-tfx="2"]),.seal .si:where([data-tfx="2"]){filter:url(#wax-text-2)}
+.invited:where([data-tfx="3"]),.year:where([data-tfx="3"]),.fact:where([data-tfx="3"]),.linkline:where([data-tfx="3"]),h2.bhead:where([data-tfx="3"]),.signoff .wtxt:where([data-tfx="3"]),.scr .art-svg:where([data-tfx="3"]),.seal .si:where([data-tfx="3"]){filter:url(#wax-text-3)}
+.invited:where([data-tfx="4"]),.year:where([data-tfx="4"]),.fact:where([data-tfx="4"]),.linkline:where([data-tfx="4"]),h2.bhead:where([data-tfx="4"]),.signoff .wtxt:where([data-tfx="4"]),.scr .art-svg:where([data-tfx="4"]),.seal .si:where([data-tfx="4"]){filter:url(#wax-text-4)}
+.invited:where([data-tfx="5"]),.year:where([data-tfx="5"]),.fact:where([data-tfx="5"]),.linkline:where([data-tfx="5"]),h2.bhead:where([data-tfx="5"]),.signoff .wtxt:where([data-tfx="5"]),.scr .art-svg:where([data-tfx="5"]),.seal .si:where([data-tfx="5"]){filter:url(#wax-text-5)}
 </style>
 </head>
 <body class="is-closed panel-hidden">
@@ -564,8 +558,8 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
             <path d="M249.287 70.5045C249.636 70.3229 250.212 70.2966 250.633 70.1338C252.421 69.4439 253.109 69.2908 254.8 68.6895C255.577 68.4279 256.78 67.9001 258.442 67.5289C258.447 67.5275 258.464 67.524 258.47 67.5227C261.065 66.8442 264.856 65.7751 265.07 66.6883C265.07 66.6883 265.07 66.6884 265.07 66.6884C265.074 66.701 265.077 66.7139 265.08 66.7272C265.142 66.9788 264.616 67.4467 264.612 67.7534C264.611 68.0595 265.256 69.8294 264.4 70.2129C263.217 70.7206 260.48 71.1679 259.31 71.4148L259.326 71.4112C259.261 71.4225 259.206 71.4347 259.162 71.4472C258.75 71.5629 258.281 71.8876 257.744 72.1141C255.986 72.8699 254.951 73.1985 253.459 74.3158C252.692 74.3695 251.921 74.4238 251.157 74.4719C250.32 74.9386 248.855 75.1795 248.33 75.4063C247.884 75.5995 247.716 75.8741 247.246 76.068C246.745 76.2767 245.862 76.3969 244.94 76.784C243.415 77.4205 243.314 77.9956 242.407 78.4031C242.19 78.5004 241.935 78.5921 241.653 78.6843L241.806 78.6197C240.951 78.983 239.86 79.3807 239.058 79.9557C238.941 80.0796 238.825 80.2032 238.71 80.327C238.871 80.384 239.028 80.4432 239.189 80.5003C238.653 80.8489 238.285 80.7551 237.768 81.0328C237.158 81.3619 236.967 81.7509 236.563 81.9798C236.228 82.1698 235.683 82.2594 235.261 82.5236C234.648 82.907 234.924 83.0725 234.621 83.3162C234.492 83.4072 232.138 85.0602 232.003 85.1595C230.969 85.8396 230.672 85.5745 229.824 86.0964C227.868 87.3073 226.054 88.8307 224.348 90.2367C224.021 90.5069 223.684 90.7831 223.363 91.0423C222.476 91.7592 221.508 92.4543 220.562 93.0923C221.402 91.216 217.757 93.0105 219.883 93.3425C218.736 93.9372 218.276 94.8186 217.277 95.5005C216.63 95.9429 216.072 96.104 215.194 96.795C213.637 98.023 212.307 99.8463 211.176 99.3318C209.461 100.928 207.627 101.863 207.564 103.151C207.125 103.571 205.551 104.067 204.967 104.422C204.422 104.761 200.359 107.562 199.699 108.024C199.126 108.438 198.185 109.116 197.617 109.59C197.529 109.664 197.451 109.732 197.384 109.794C196.76 110.373 196.856 111.55 194.933 111.465C193.543 112.561 193.003 112.896 191.567 113.706C191.303 113.854 191.176 113.728 191.032 113.825C190.74 114.021 190.299 114.472 189.767 114.838C188.893 115.439 188.182 115.445 188.584 115.859C188.037 116.315 187.486 116.765 186.923 117.208C186.65 117.242 186.385 117.271 186.112 117.303C185.845 117.592 185.569 117.883 185.285 118.173C185.3 117.252 183.131 118.917 184.12 118.934C182.78 119.419 181.393 119.836 179.984 120.126C179.96 119.903 179.779 119.837 179.527 119.863C178.749 119.95 177.13 120.985 177.418 121.3C177.261 121.34 177.102 121.379 176.943 121.417C175.499 121.506 174.211 121.969 172.364 121.869C170.528 121.715 170.701 121.561 170.205 121.095C169.88 121.076 169.555 121.044 169.229 121C169.14 120.988 169.051 120.976 168.963 120.964C166.669 121.631 167.516 119.929 163.821 119.556C163.15 118.625 161.129 117.924 159.714 116.439C159.461 116.185 159.213 115.937 158.987 115.696C158.835 115.534 158.717 115.615 158.507 115.393C157.955 114.87 157.227 113.027 156.859 113.259C156.702 112.566 156.609 111.875 156.567 111.202C156.347 110.704 156.152 110.185 155.982 109.676C155.841 109.702 155.7 109.729 155.558 109.755C155.846 108.594 155.545 106.981 155.644 106.168C155.663 106.011 155.858 105.961 155.904 105.474C155.958 104.889 155.913 103.839 156.003 103.157C155.793 102.891 155.586 102.609 155.38 102.334C155.326 101.105 155.942 100.719 156.042 100.027C156.047 99.9961 156.059 99.8312 156.078 99.5934C156.128 98.8839 156.251 97.5442 156.255 97.4492C156.291 96.4208 155.724 96.635 156.304 93.6996C156.411 93.1778 156.655 92.7857 156.749 92.317C156.906 91.4879 157.062 88.9175 156.765 88.6415C157.18 88.0752 157.516 86.8072 157.805 85.7547C157.979 85.1185 158.136 84.5646 158.263 84.286C158.368 84.0601 158.655 84.084 158.919 83.3845C159.131 82.8171 159.355 81.2681 159.613 80.5541C159.887 79.7958 160.201 79.5927 160.322 79.2539C160.437 78.934 160.344 78.5782 160.48 78.1378C160.907 76.7634 161.578 75.6132 161.892 74.5301C162.346 72.9656 162.149 71.4358 162.156 70.1229C162.256 69.8171 162.434 69.5339 162.49 69.2058C162.501 69.1409 162.511 69.0765 162.522 69.0126C163.052 65.5401 163.966 60.5844 163.428 58.4958C163.27 58.1403 162.963 57.6841 162.626 57.2466C161.526 55.8106 158.32 51.5145 158.377 53.4065C157.668 53.1009 154.463 48.4928 154.019 47.4366C153.464 46.4939 152.861 45.7916 152.517 44.947C152.227 44.2289 152.021 43.5351 151.872 42.838C151.546 41.2618 151.307 39.7795 150.941 37.6141C150.811 36.8356 150.488 35.9926 150.477 35.5097C150.464 34.9299 150.723 34.3016 150.774 33.5401C150.824 32.8207 150.886 31.8588 151.135 30.7462C151.421 29.6727 151.728 28.2201 153.376 27.0635C153.757 26.8183 154.116 26.594 154.424 26.4148C154.686 26.2632 154.897 26.407 155.304 26.2495C156.888 25.62 158.617 24.8244 158.005 24.283C160.208 23.7481 162.05 22.7827 164.085 22.3548C165.743 22.0029 167.962 21.7642 170.239 21.7634C173.677 21.7423 177.303 21.9283 179.482 21.8993C181.726 21.8758 181.713 21.5268 184.949 22.1482C185.674 22.2897 186.376 22.4547 187.248 22.6344C189.072 23.0124 190.708 23.7502 192.224 23.5168C192.391 23.4905 192.558 23.4521 192.724 23.4C194.969 23.9131 196.78 24.0541 198.353 24.9494C198.574 24.8296 198.798 24.7104 199.018 24.5909C199.293 24.6312 199.57 24.6721 199.847 24.7134C199.91 24.8714 199.973 25.0295 200.037 25.1876C202.001 25.547 204.608 25.3865 206.277 25.6883C209.075 26.1776 216.22 27.7817 218.814 28.5291C220.194 28.9195 220.333 28.6307 221.002 29.4269C221.322 29.4487 221.646 29.4716 221.968 29.4943C222.193 29.3983 222.417 29.3025 222.642 29.2068C224.439 29.5852 226.519 30.27 228.223 30.6609C229.046 30.8491 229.993 31.0414 230.982 31.2415C233.734 31.7963 236.887 32.4445 239.112 33.2443C239.871 33.5163 240.763 34.0639 241.519 34.2735C242.617 34.5787 243.024 34.1936 244.422 34.591C246.833 35.2704 251.127 37.1911 253.374 37.8733C254.046 38.0754 254.408 38.0036 254.875 38.1331C255.422 38.2841 255.935 38.432 256.432 38.5714C257.696 38.9246 258.886 39.2228 260.219 39.3488C262.03 40.2527 261.749 40.7659 262.264 41.4738C262.629 42.0137 264.041 43.2111 264.34 43.5832C264.521 43.8653 263.842 44.2118 264.086 44.5242C261.088 44.5662 260.165 43.9347 258.229 43.0135C257.239 42.752 256.269 42.4687 255.298 42.1675C252.655 41.3419 250.06 40.5096 247.439 39.7191C247.164 39.4592 246.891 39.2001 246.615 38.941C246.615 38.9407 246.615 38.9403 246.615 38.94C245.299 38.3382 244.6 38.5824 243.828 38.4572C240.281 37.8835 235.234 36.5516 230.024 35.2373C224.474 33.8307 218.729 32.4094 214.62 31.5446C212.905 31.1739 207.26 30.3481 206.122 29.8767C205.827 29.7521 205.789 29.4827 205.463 29.4136C202.52 29.0481 199.572 28.709 196.627 28.4056C194.995 28.0399 193.338 27.7374 191.67 27.484C187.245 26.8129 182.737 26.4851 178.337 26.2347C175.634 26.0809 172.95 26.0148 170.265 26.0618C164.957 26.1113 160.075 27.6311 155.712 30.6914C155.813 30.6079 155.628 30.7806 155.514 31.1176C155.388 31.4517 155.287 31.8987 155.22 32.3689C155.085 33.3188 155.066 34.3789 155.109 35.4413C155.202 37.5722 155.533 39.7575 156.028 41.8683C156.717 44.7864 158.844 47.5122 161.22 50.0667C162.853 51.9484 165.197 53.5087 167.047 56.69C167.615 57.928 167.604 58.7722 167.64 59.5479C167.638 61.0545 167.183 61.5795 167.342 63.3678C167.229 63.3759 167.116 63.3841 167.002 63.3921C166.987 64.9258 167.115 65.9158 166.903 67.5917C166.841 68.0716 166.736 68.8266 166.61 69.6536C166.353 71.363 165.858 73.244 165.616 74.0432C165.424 74.6734 165.286 74.3835 165.125 74.9703C164.851 75.9789 164.492 78.1811 164.075 79.5338C163.698 80.762 162.84 82.7437 162.603 83.6857C162.343 84.7031 162.107 85.751 161.899 86.8047C161.403 89.3089 160.986 91.8973 160.493 94.4168C160.295 95.4089 159.847 96.6614 159.815 96.9786C159.751 97.5962 159.991 97.8113 159.977 98.2263C159.961 98.7386 159.915 99.3165 159.856 99.9282C159.666 101.862 159.382 104.099 159.408 105.618C159.46 109.083 159.967 111.909 162.234 114.447C163.572 116.124 166.892 117.045 169.884 117.649C169.985 117.669 170.085 117.688 170.186 117.705C172.246 118.12 175.421 117.595 178.491 116.602C180.516 115.986 182.393 115.068 183.826 114.36C184.575 113.985 184.524 114.345 185.14 113.984C185.817 113.581 186.083 113.184 186.385 112.978C188.515 111.552 193.097 108.102 195.208 106.81C195.306 106.75 195.406 106.704 195.503 106.665C195.794 106.553 196.069 106.512 196.242 106.385C196.356 106.301 196.517 105.993 196.869 105.712C199.929 103.258 202.247 101.544 205.334 99.1908C210.426 95.3062 216.001 90.5874 221.665 86.528C222.576 85.8773 223.486 85.2453 224.394 84.6369C225.821 83.6803 227.056 83.3916 227.252 83.2541C227.689 82.9504 227.801 82.5117 228.664 81.8581C231.525 79.6779 235.882 77.4803 238.907 75.839C239.294 75.6253 239.71 75.3787 240.142 75.1182C240.174 75.1022 240.274 75.0617 240.307 75.0486C241.574 74.4279 242.949 73.667 244.05 73.1755C245.241 72.6504 248.139 71.6598 248.606 71.2856C248.881 71.0649 248.926 70.6957 249.287 70.5045ZM214.101 97.3302C213.964 96.7774 212.307 98.624 213.201 98.2782C213.402 98.2001 214.137 97.4735 214.101 97.3302ZM164.179 63.5354C164.029 63.5423 163.879 63.5492 163.729 63.556C163.758 63.8703 163.785 64.189 163.809 64.5128C163.919 64.343 164.027 64.1825 164.136 64.014C164.151 63.8508 164.165 63.6986 164.179 63.5354Z"/>
             <path d="M249.58 47.1055C249.793 47.0625 250.105 47.2459 250.359 47.2459C251.427 47.2464 251.828 47.3599 252.798 47.3779C253.24 47.3856 253.947 47.3384 254.716 47.3003L254.503 47.3262C254.847 47.2841 255.177 47.2211 255.321 47.2014C255.391 47.1952 255.403 47.2002 255.331 47.2897C255.264 47.3728 255.102 47.5946 255.045 47.8594C254.984 48.1238 255.04 48.3256 255.102 48.3935C255.167 48.4671 255.235 48.4482 255.299 48.4075C255.427 48.3199 255.556 48.1553 255.768 48.0579C255.768 48.0579 255.768 48.0579 255.768 48.0579C255.78 48.0522 255.793 48.0468 255.805 48.0415C256.044 47.9375 256.396 48.0561 256.686 48.0261C256.948 48.0498 258.877 47.218 258.997 48.5928C259.005 49.0462 258.735 49.7991 258.257 50.2501C257.79 50.7116 257.299 50.9065 256.896 51.0265C256.085 51.2503 255.477 51.2186 255.153 51.2551C255.128 51.2584 255.054 51.2691 255.029 51.2702C254.98 51.2701 254.939 51.2719 254.907 51.2761C254.628 51.3126 254.295 51.5089 253.937 51.5642C252.782 51.7411 252.17 51.6499 251.141 52.1628C250.71 51.9372 250.281 51.7093 249.855 51.479C249.312 51.6118 248.478 51.3096 248.148 51.3334C247.878 51.3533 247.72 51.5496 247.438 51.5626C247.12 51.5783 246.631 51.375 246.055 51.4086C245.112 51.4616 244.939 51.9641 244.371 52.0246C243.78 52.0868 242.869 51.7999 242.114 51.9615C242.02 52.0151 241.925 52.0686 241.83 52.1221C241.894 52.2492 241.959 52.3762 242.023 52.5032C241.646 52.5536 241.484 52.2922 241.14 52.2789C240.729 52.2627 240.517 52.5007 240.24 52.4915C240.01 52.4835 239.718 52.2787 239.422 52.2812C238.997 52.2839 239.081 52.5693 238.85 52.6142C238.755 52.6327 237.063 52.7236 236.967 52.7207C236.242 52.7015 236.199 52.3123 235.621 52.2525C235.329 52.2223 235.037 52.2055 234.738 52.1979L234.754 52.1986C233.461 52.1758 232.134 52.3498 230.935 52.3993C230.281 52.4266 229.59 52.377 228.943 52.2898C230.011 51.341 227.761 50.4819 228.552 52.063C227.837 51.8144 227.302 52.2118 226.613 52.1138C226.171 52.0502 225.867 51.8232 225.231 51.8034C224.1 51.7698 222.834 52.3293 222.556 51.2136C221.22 51.3538 220.084 50.9055 219.565 51.8585C219.219 51.9035 218.367 51.2865 217.985 51.1911C217.625 51.1019 214.848 50.7168 214.393 50.6805C213.937 50.6451 213.14 50.5922 212.751 50.6593C212.264 50.7421 211.876 51.7351 211.074 50.5136C210.069 50.56 209.717 50.5084 208.792 50.3234C208.625 50.29 208.615 50.1139 208.517 50.1086C208.317 50.0982 207.961 50.2093 207.601 50.2059C207.004 50.2 206.685 49.8128 206.72 50.3791C206.344 50.4489 205.958 50.5178 205.582 50.5869C205.564 50.5901 205.546 50.5933 205.528 50.5966C205.396 50.4801 205.264 50.3636 205.133 50.2472C204.916 50.3535 204.704 50.46 204.484 50.566C204.776 49.7663 203.276 50.1605 203.727 50.6557C202.975 50.4424 202.228 50.2284 201.477 50.0128C201.643 49.0951 199.814 49.8009 199.932 50.3129C199.845 50.3066 199.761 50.3004 199.672 50.2939C198.926 49.9985 198.212 50.1529 197.295 49.9233C196.382 49.6934 196.469 49.6084 196.221 49.1632C196.002 49.1718 195.778 49.1798 195.56 49.1881C194.325 50.2663 194.683 48.2685 192.65 48.9998C192.085 48.2159 190.51 48.4633 189.461 48.5786C189.338 48.5921 189.321 48.7337 189.158 48.761C188.756 48.8267 187.782 48.5328 187.762 48.9925C187.433 48.8205 187.098 48.6459 186.773 48.4703C186.476 48.5166 186.183 48.5619 185.888 48.6049C185.87 48.7473 185.852 48.8897 185.833 49.032C185.738 48.9278 185.63 48.8447 185.516 48.7772C185.015 48.4785 184.345 48.4873 184.005 48.3387C183.921 48.3019 183.933 48.1035 183.672 48.0087C183.368 47.897 182.77 47.8622 182.405 47.7395C182.222 47.9318 182.044 48.1246 181.858 48.3158C181.159 48.3185 181.02 47.7044 180.633 47.5875C180.563 47.5706 179.244 47.3507 179.168 47.3416C178.563 47.298 178.627 47.8639 176.912 47.2676C176.606 47.1553 176.409 46.9115 176.135 46.8086C175.941 46.7361 175.572 46.6637 175.18 46.6047C174.639 46.5379 174.05 46.5401 173.902 46.7124C173.541 46.0812 172.035 45.6449 171.66 45.3347C171.549 45.2424 171.632 44.9684 171.265 44.737C170.971 44.5519 170.045 44.3709 169.651 44.125C169.235 43.8668 169.192 43.5685 169.006 43.4474C168.833 43.3328 168.568 43.4058 168.311 43.2482C167.516 42.7458 166.962 41.9939 166.373 41.1874C166.055 40.7433 165.673 40.1446 165.581 39.3639C165.413 38.7051 165.22 37.9524 165.362 37.1225C165.514 36.8272 165.767 36.5829 165.957 36.282C166.187 35.9178 166.481 35.5702 166.815 35.2769C168.053 34.1834 169.625 33.3244 171.224 32.8397C172.385 32.4935 173.4 32.3519 174.395 32.2347C175.66 32.0563 178.727 32.6374 177.84 31.3994C178.262 31.1189 181.395 31.5758 181.968 31.6202C182.553 31.6396 183.03 31.4244 183.488 31.4417C184.367 31.4763 185.076 31.5887 185.907 31.6558C186.376 31.694 186.884 31.7127 187.491 31.69C187.916 31.6734 188.392 31.4382 188.641 31.4631C188.942 31.4939 189.241 31.7875 189.63 31.8391C190.556 31.9589 192.298 32.032 193.187 32.1664C193.349 32.1913 193.384 32.4297 193.61 32.5256C194.489 32.8996 195.508 32.9833 195.407 32.2216C196.528 32.7669 197.649 32.5048 198.735 32.6129C201.032 32.8308 205.165 33.6129 207.198 33.6525C207.382 33.6549 207.54 33.6505 207.682 33.6429C208.522 33.5963 208.761 33.422 210.285 33.9496C210.679 34.0863 211.067 34.2456 211.546 34.4127C212.663 34.8043 213.602 35.6159 214.62 35.0566C215.856 35.4978 216.903 35.5718 217.716 36.3928C217.859 36.2663 218 36.1396 218.143 36.0133C218.3 36.0423 218.458 36.0718 218.614 36.1009C218.633 36.2539 218.651 36.4069 218.669 36.5599C219.776 36.8339 221.321 36.5587 222.264 36.7762C223.683 37.096 227.05 38.0853 228.771 38.7144C228.973 38.7874 229.152 38.855 229.304 38.9152C230.07 39.2205 230.192 38.9303 230.481 39.6702C230.668 39.6736 230.856 39.6771 231.044 39.6809C231.191 39.5745 231.338 39.4681 231.484 39.3619C232.5 39.6277 233.638 40.1683 234.597 40.4359C236.346 40.9208 239.067 41.3117 240.735 42.0718C241.152 42.262 241.614 42.7015 242.043 42.8257C242.663 43.0052 242.954 42.5897 243.741 42.8137C245.099 43.2023 247.461 44.4802 248.737 44.7771C248.959 44.8296 249.132 44.8078 249.282 44.789C249.393 44.778 249.497 44.7694 249.606 44.7899C250.732 44.9997 251.64 45.2484 252.755 45.238C253.777 45.9613 253.537 46.5114 253.758 47.1792C253.948 47.6856 254.448 48.8794 254.743 49.3036C254.762 49.3421 254.905 49.3799 254.902 49.4155C254.882 49.4548 254.757 49.4897 254.733 49.5256C254.65 49.5969 254.59 49.6698 254.533 49.7442C254.422 49.8928 254.332 50.0461 254.39 50.2112C252.681 50.1369 252.282 49.7267 251.221 49.0264C250.257 48.7937 249.315 48.5577 248.354 48.3133C247.212 48.0216 246.095 47.7102 244.979 47.3951C244.837 47.1791 244.702 46.965 244.56 46.7487C244.56 46.7484 244.56 46.748 244.56 46.7477C243.83 46.3318 243.371 46.6454 242.923 46.6152C239.017 46.3366 232.354 43.8105 227.814 42.4869C227.329 42.3433 226.868 42.2117 226.438 42.0951C225.479 41.8289 222.282 41.3094 221.674 40.8981C221.517 40.7899 221.526 40.527 221.345 40.4748C219.669 40.2556 217.994 40.0524 216.318 39.8638C213.308 38.8699 210.067 38.5001 206.921 38.0512C206.609 38.0066 206.304 37.9627 205.994 37.9165C199.192 36.8888 192.387 36.3978 185.549 35.8681C183.139 35.6802 180.742 35.6193 178.372 35.7351C176.661 35.8127 174.513 36.2689 173.034 36.549C172.826 36.5878 172.656 36.5779 172.504 36.5675C172.175 36.5618 171.843 36.5644 171.458 36.9756C171.401 36.8786 171.345 36.7818 171.288 36.6852C170.705 37.1295 170.469 37.5723 169.892 38.0591C169.804 38.1348 169.691 38.2343 169.564 38.3521C169.495 38.4252 169.436 38.4992 169.366 38.7082C169.298 38.9104 169.258 39.2302 169.241 39.4683C169.239 39.4184 169.233 39.3744 169.225 39.3407C169.168 39.1534 168.968 39.2729 168.969 39.2611C168.928 39.2886 169.818 39.7046 170.428 40.0327C170.949 40.3506 171.881 41.0764 172.389 41.2684C173.728 41.7853 175.266 42.1792 176.769 42.7205C177.224 42.8806 177.678 43.0335 178.143 43.1992C178.633 43.3778 179.255 43.8074 179.429 43.839C179.765 43.9006 179.92 43.6642 180.153 43.6794C181.32 43.7571 183.131 44.3725 184.321 44.566C184.904 44.6617 185.495 44.7524 186.093 44.84C189.348 45.3052 192.867 45.5065 196.174 45.7956C198.64 46.0106 202.759 46.221 205.039 46.5484C205.525 46.6188 205.382 46.8959 205.79 46.9228C205.793 46.923 205.795 46.9232 205.798 46.9233C206.254 46.9491 206.516 46.7685 206.733 46.7646C208.221 46.7381 211.518 46.7063 212.913 46.97C213.179 47.0208 213.364 47.2556 213.524 47.2622C213.605 47.266 213.795 47.1205 214.051 47.1165C216.307 47.0806 217.944 47.2417 220.148 47.3875C224.371 47.6658 229.276 47.5669 233.72 47.8983C234.208 47.9348 234.623 48.0748 234.916 48.2035C234.919 48.2035 234.926 48.2039 234.928 48.204C235.222 48.3318 235.411 48.4482 235.477 48.4491C235.771 48.4535 235.983 48.1626 236.583 48.1143C238.595 47.959 241.271 48.368 243.17 48.2436C244.107 48.1846 245.391 47.8106 246.303 47.72C247.032 47.652 248.756 47.7678 249.074 47.5882C249.267 47.4814 249.347 47.1538 249.58 47.1055ZM224.562 51.5256C224.715 51.0118 223.305 51.3872 223.816 51.687C223.929 51.7544 224.523 51.6591 224.562 51.5256ZM169.824 34.292C169.743 34.1666 169.662 34.0415 169.58 33.9167C169.422 34.0686 169.269 34.2241 169.122 34.3826C169.268 34.4001 169.412 34.4208 169.555 34.444C169.644 34.3922 169.734 34.3414 169.824 34.292Z"/>
           </svg>
-          <span class="art d-star" data-art="star" style="left:-80%;top:6%;transform:rotate(-12deg)" aria-hidden="true"></span>
-          <span class="art d-star" data-art="star" style="right:-80%;top:20%;transform:rotate(14deg)" aria-hidden="true"></span>
+          <svg class="illo ustar ustar-t1" viewBox="43.5 -2 49 47" style="left:-80%;top:6%;transform:rotate(-12deg)" aria-hidden="true" focusable="false"><path d="M58.6186 17.6028C58.6186 17.5541 58.6651 15.6673 59.0579 11.2233C59.5784 5.33419 60.7878 1.80669 61.0093 1.52607C61.2513 1.21942 62.8721 3.63517 65.2462 7.21361C66.4085 8.96557 67.2343 10.7475 67.8902 11.6459C68.5461 12.5443 68.9432 12.5459 71.2583 12.0517C73.5735 11.5575 77.7947 10.5673 80.3261 10.0362C82.8575 9.50506 83.5712 9.46303 83.9394 10.1335C84.9443 11.9633 84.215 14.0476 83.9684 14.994C83.6785 16.1068 82.5206 18.3313 81.2541 20.9576C80.7034 22.0996 82.2161 23.5876 84.5631 26.2742C87.4804 29.6136 88.9791 32.4088 89.0499 33.2301C89.145 34.3342 83.8223 33.0233 78.5998 32.2278C75.553 31.7636 74.5722 31.2615 73.6264 31.011C73.023 30.8511 70.6841 33.5384 67.3592 37.8157C65.8401 39.7699 65.486 40.4298 65.2075 40.9522C65.0473 41.2528 64.869 41.6359 64.5268 41.1818C63.3568 39.6294 62.9761 37.0282 62.6342 34.3893C62.4305 32.8172 62.4242 30.7442 61.2517 29.3848C58.6664 26.3875 55.016 26.646 53.4481 25.9542C48.4698 23.7575 47.6967 23.0444 46.8477 22.4528C48.0763 21.5616 52.1133 19.9199 55.5152 18.4917C56.9461 17.9237 57.7773 17.674 59.1959 17.2324"/></svg>
+          <svg class="illo ustar ustar-t2" viewBox="-2 49.5 42 44" style="right:-80%;top:20%;transform:rotate(9deg)" aria-hidden="true" focusable="false"><path d="M12.5128 65.367C12.5022 65.367 12.5186 65.2009 13.0583 63.4856C13.5484 61.9276 14.5889 59.0096 15.1692 57.3531C16.0062 54.9636 16.1857 54.4283 16.3915 53.7532C16.4778 53.4702 16.5468 53.2124 16.6629 53.0222C16.7167 52.9341 16.8722 52.9635 18.0093 54.7164C19.1464 56.4693 21.2892 59.9705 22.4631 61.7846C23.6371 63.5987 23.7774 63.6196 26.1481 63.5158C28.5189 63.412 33.1159 63.1828 34.4445 64.3732C35.7732 65.5637 33.6941 68.1806 32.4304 69.7132C30.8292 71.6551 30.2799 72.0913 30.1622 72.3478C30.0952 72.4938 30.23 72.7286 31.2221 74.2121C32.2142 75.6956 34.1148 78.4353 35.1618 79.9849C36.2089 81.5345 36.3447 81.811 36.352 81.981C36.3594 82.1509 36.2342 82.2058 35.9177 82.234C35.0999 82.3071 33.0918 81.9899 30.4523 81.4592C28.4994 81.0666 26.5986 80.2622 24.7872 79.5985C24.1145 79.352 23.8847 79.462 21.7972 81.2068C19.7098 82.9516 15.7569 86.3722 13.6651 88.176C11.5734 89.9797 11.4624 90.063 11.3633 90.048C11.1408 90.0146 11.1027 89.0499 11.5261 86.2487C11.839 84.1784 12.7587 80.8625 13.1197 79.0529C13.4806 77.2432 13.3591 77.0587 12.5451 76.3509C11.7311 75.643 10.2284 74.4176 8.83375 73.4777C7.43908 72.5378 6.19802 71.9207 5.11075 71.4083C3.14024 70.4796 1.9118 70.0114 1.53363 69.8026C1.40889 69.7338 1.57927 69.5579 3.15842 68.9873C4.73756 68.4168 7.7609 67.4104 9.38892 66.8817C11.4265 66.2715 11.8099 66.1448 12.0779 66.059C12.2122 66.0185 12.3432 65.9842 12.6404 65.9428"/></svg>
         </div>
         <div class="title-wrap">
           <h1><span class="sr">cafe poke holiday bash 2026</span><span class="art scr" data-script="café poké" aria-hidden="true"></span><span class="art scr yr" data-script="2026" aria-hidden="true"></span><span class="art scr" data-script="holiday bash" aria-hidden="true"></span></h1>
@@ -610,9 +604,10 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
           <section class="blk blk-bring">
             <h2 class="bhead">optional potluck</h2>
             <p class="fact">If you&#8217;d like to bring something, add it to the list so we don&#8217;t end up with six bags of chips.</p>
+            <span class="art d-rule bring-top" data-art="rule" aria-hidden="true"></span>
             <div id="bring"></div>
           </section>
-          <div class="divider divider-star" aria-hidden="true"><span class="art d-rule" data-art="rule"></span><span class="art d-star" data-art="star"></span><span class="art d-rule" data-art="rule"></span></div>
+          <div class="divider divider-star" aria-hidden="true"><span class="art d-rule" data-art="rule"></span><svg class="illo ustar ustar-d" viewBox="43.5 -2 49 47" aria-hidden="true" focusable="false"><path d="M58.6186 17.6028C58.6186 17.5541 58.6651 15.6673 59.0579 11.2233C59.5784 5.33419 60.7878 1.80669 61.0093 1.52607C61.2513 1.21942 62.8721 3.63517 65.2462 7.21361C66.4085 8.96557 67.2343 10.7475 67.8902 11.6459C68.5461 12.5443 68.9432 12.5459 71.2583 12.0517C73.5735 11.5575 77.7947 10.5673 80.3261 10.0362C82.8575 9.50506 83.5712 9.46303 83.9394 10.1335C84.9443 11.9633 84.215 14.0476 83.9684 14.994C83.6785 16.1068 82.5206 18.3313 81.2541 20.9576C80.7034 22.0996 82.2161 23.5876 84.5631 26.2742C87.4804 29.6136 88.9791 32.4088 89.0499 33.2301C89.145 34.3342 83.8223 33.0233 78.5998 32.2278C75.553 31.7636 74.5722 31.2615 73.6264 31.011C73.023 30.8511 70.6841 33.5384 67.3592 37.8157C65.8401 39.7699 65.486 40.4298 65.2075 40.9522C65.0473 41.2528 64.869 41.6359 64.5268 41.1818C63.3568 39.6294 62.9761 37.0282 62.6342 34.3893C62.4305 32.8172 62.4242 30.7442 61.2517 29.3848C58.6664 26.3875 55.016 26.646 53.4481 25.9542C48.4698 23.7575 47.6967 23.0444 46.8477 22.4528C48.0763 21.5616 52.1133 19.9199 55.5152 18.4917C56.9461 17.9237 57.7773 17.674 59.1959 17.2324"/></svg><span class="art d-rule" data-art="rule"></span></div>
           <section class="blk blk-rsvp">
             <h2 class="bhead">rsvp</h2>
             <p class="fact">Fill out <a class="lnk" id="link-form" href="https://forms.gle/B3K1kxPPbGNihBG19" target="_blank" rel="noopener">this form</a> by December 20th</p>
@@ -1088,11 +1083,6 @@ var ART = {
     b.curve([c,[110,80],[126,100],[140,120]]);
     b.ellipse(100,52,9,8,{ fill:'f-paper' });
   } },
-  star: { dw:60, dh:60, draw:function(b){
-    var pts = [];
-    for (var i=0;i<10;i++){ var a = -Math.PI/2 + i*Math.PI/5, r = i%2 ? 11 : 26; pts.push([30+Math.cos(a)*r, 31+Math.sin(a)*r]); }
-    b.poly(pts, { fill:'f-paper', o:0.45 });
-  } },
   sparkle: { dw:40, dh:40, draw:function(b){
     b.line(20,3,20,37,{o0:0,o1:0}); b.line(3,20,37,20,{o0:0,o1:0});
     b.line(10,10,30,30,{o0:0,o1:0}); b.line(30,10,10,30,{o0:0,o1:0});
@@ -1192,7 +1182,7 @@ function Art(host, name, def, args, group){
   this.seed = hash(name); this.id = 'wx' + (artN++); this.sig = null; this.w = -1; this.h = -1;
   if (def.dh && !host.classList.contains('art-fit')) {
     var cs = getComputedStyle(host);
-    if (cs.position !== 'absolute' || host.classList.contains('d-star') || host.classList.contains('d-spark')) host.style.aspectRatio = def.dw + ' / ' + def.dh;
+    if (cs.position !== 'absolute' || host.classList.contains('d-spark')) host.style.aspectRatio = def.dw + ' / ' + def.dh;
   }
   this.svg = el('svg', { 'class':'art-svg', 'aria-hidden':'true', focusable:'false' }, null);
   this.svg.style.left = -PAD + 'px'; this.svg.style.top = -PAD + 'px';
@@ -1299,7 +1289,7 @@ var textFxs = (function(){
 })();
 var textFx = textFxs[0], textUsers = [];
 function assignTextFx(){
-  var els = document.querySelectorAll('.invited,.year,.fact,.bhead,.linkline,.signoff .wtxt,.scr .art-svg,.d-star .art-svg,.seal .si'), i, k;
+  var els = document.querySelectorAll('.invited,.year,.fact,.bhead,.linkline,.signoff .wtxt,.scr .art-svg,.seal .si'), i, k;
   textUsers = []; for (i=0;i<TEXT_FX_N;i++) textUsers.push([]);
   for (i=0;i<els.length;i++){
     k = Math.min(TEXT_FX_N - 1, Math.floor(i*TEXT_FX_N/els.length));
@@ -1409,7 +1399,6 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-art]'), function(h
   /* both flap layers share a seed so they wobble identically */
   var seedName = (name === 'flap' || name === 'flapIn') ? 'flap' : name + ':' + i;
   var art = addArt(host, seedName, ART[name], null, group);
-  if (host.classList.contains('d-star')) art.plain = true;
 });
 /* the envelope's swirls: the supplied sheet (440 x 143) laid over the envelope's face (300 x 200 units) as one piece,
    centred, at 0.64x and 8 units down, which puts the corner flourishes and the wavy pair inside the top flap and the
@@ -1777,8 +1766,8 @@ function setState(s){
 }
 var bringApi = null;
 /* the list's words, in the page's voice (anything not listed keeps the module's own wording) */
-var BRING_STRINGS = { empty:'nothing yet, be the first', needed:'still needed', itemPlaceholder:'what are you bringing?', namePlaceholder:'your name',
-  claim:"i'll bring it", remove:'\u00d7', undo:'undo', offline:"can't reach the list right now" };
+var BRING_STRINGS = { empty:'nothing yet, be the first', needed:'still needed?', itemPlaceholder:"i'm bringing\u2026", namePlaceholder:'your name',
+  claim:"i'll bring it", remove:'remove', undo:'undo', offline:"can't reach the list right now" };
 /* on a phone the keyboard covers the lower half of the screen: bring the field being typed in up to the middle */
 document.addEventListener('focusin', function(e){
   var t = e.target;

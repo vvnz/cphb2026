@@ -20,7 +20,7 @@
  *     form.bring-edit-form      replaces the spans while editing
  *       label.bring-field.bring-field--item  > span.bring-label + input.bring-input.bring-input--item
  *       label.bring-field.bring-field--name  > span.bring-label + input.bring-input.bring-input--name
- *       button.bring-save, button.bring-cancel
+ *       button.bring-save, button.bring-cancel, button.bring-remove (same as the row's delete)
  *     span.bring-removed-note + button.bring-undo   (inside li.is-removed)
  *   p.bring-empty               shown when the list is empty
  *   p.bring-offline             "can't reach the list right now" (hidden attribute when fine)
@@ -325,6 +325,7 @@
         });
       } else if (entry.mode === 'edit') {
         p.save.disabled = offline; // inputs stay usable so nothing typed is lost
+        p.remove.disabled = offline;
       } else {
         p.undo.disabled = offline;
       }
@@ -355,7 +356,11 @@
       save.type = 'submit';
       var cancel = el('button', 'bring-cancel', S.cancel);
       cancel.type = 'button';
-      [save, gap(), cancel].forEach(function (n) { actions.appendChild(n); });
+      var remove = el('button', 'bring-remove', S.remove);
+      remove.type = 'button';
+      remove.setAttribute('aria-label', fill(S.removeAria, entry.item));
+      remove.addEventListener('click', function () { var e = current(li); if (e && !e.pending) removeRow(e); });
+      [save, gap(), cancel, gap(), remove].forEach(function (n) { actions.appendChild(n); });
       [item.label, gap(), name.label, gap(), actions].forEach(function (n) { form.appendChild(n); });
       li.appendChild(form);
       var start = { item: entry.item, name: entry.name };
@@ -373,7 +378,7 @@
           if (e) stopEdit(e);
         }
       });
-      return { itemInput: item.input, nameInput: name.input, save: save };
+      return { itemInput: item.input, nameInput: name.input, save: save, remove: remove };
     }
 
     function buildRemoved(li, entry) {
